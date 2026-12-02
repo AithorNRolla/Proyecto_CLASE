@@ -1,15 +1,27 @@
 import copy
 import streamlit as st
 
+from db_mysql import cargar_impresoras_mysql, cargar_productos_mysql
 from prueba_produccion import (
-    impresoras,
-    datos,
     agregar_al_carro,
     calcular_total_carro,
     eliminar_parte_producto,
     vaciar_carro,
     confirmar_pedido,
 )
+
+impresoras = cargar_impresoras_mysql()
+datos = cargar_productos_mysql()
+
+#from prueba_produccion import (
+   # impresoras,
+   # datos,
+    #agregar_al_carro,
+    #calcular_total_carro,
+    #eliminar_parte_producto,
+    #vaciar_carro,
+    #confirmar_pedido,
+#)
 
 st.set_page_config(page_title="Tienda 3D Elegoo", layout="wide")
 
@@ -21,8 +33,9 @@ if "resultado" not in st.session_state:
 
 carro = st.session_state.carro
 
-st.title("Tienda Online de Impresión 3D - Resina ELEGOO 8K Water-Washable")
-st.caption("Catálogo visual, carro de compra y reparto automático entre 5 impresoras Elegoo")
+st.title("Tienda de Aitor")
+#st.caption("Catálogo visual, carro de compra y reparto automático entre 5 impresoras Elegoo")
+#comentamos el caption por que queda feo. 
 
 # --- CATÁLOGO VISUAL ---
 st.subheader("Catálogo de modelos 3D")
