@@ -3,7 +3,7 @@ import os
 from prueba_produccion import Impresora3D, Parte3D, Producto3D
 
 config_db = {
-    "host": "localhost",
+    "host": "10.95.146.206",
     "port": 3306,  #OJITO CON LA IP QUE TENEMOS QUE RECORDARLA, QUIZÁS HAYA QUE CAMBIARLA!!!!
     "user": "root",
     "password": "root",
