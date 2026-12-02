@@ -40,7 +40,7 @@ for idx, prod in enumerate(datos):
 
 st.divider()
 
-# --- CARRO DE LA COMPRA ---
+# --- CARRO DE LA COMPRA ----
 st.subheader("Carro de la compra")
 
 if not carro:

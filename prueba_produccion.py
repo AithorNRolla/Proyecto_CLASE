@@ -1,7 +1,7 @@
 # Aquí vamos a meter la impresora 3D y la lógica base de producción/carro.
 
 ##############################################################################################################################
-# BLOQUE 1: MODELOS POO
+# BLOQUE 1: MODELOS POO-
 class Impresora3D:
     def __init__(self, nombre: str, modelo: str, tamanio: str, max_x: float, max_y: float, max_z: float):
         self.nombre = nombre
