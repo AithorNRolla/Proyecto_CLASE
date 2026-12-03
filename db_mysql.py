@@ -1,10 +1,9 @@
 import mysql.connector
-import os 
 from prueba_produccion import Impresora3D, Parte3D, Producto3D
 
 config_db = {
     "host": "10.95.146.206",
-    "port": 3306,  #OJITO CON LA IP QUE TENEMOS QUE RECORDARLA, QUIZÁS HAYA QUE CAMBIARLA!!!!
+    "port": 3306,  # OJITO CON LA IP QUE TENEMOS QUE RECORDARLA, QUIZÁS HAYA QUE CAMBIARLA!!!!
     "user": "root",
     "password": "root",
     "database": "tienda_aitor",
@@ -16,7 +15,7 @@ def obtener_conexion_mysql(cfg=config_db):
         host=cfg["host"],
         port=cfg.get("port", 3306),
         user=cfg["user"],
-        password=cfg["password"], #deberemos de cambiar eso si la variable cambia. Anotado queda. 
+        password=cfg["password"],
         database=cfg["database"],
     )
 
@@ -52,7 +51,21 @@ def cargar_productos_mysql(cfg=config_db):
     try:
         cursor = conn.cursor(dictionary=True)
         cursor.execute(
-            "SELECT id_producto, nombre, precio, color_resina FROM productos ORDER BY id_producto"
+            """
+            SELECT
+                id_producto,
+                nombre,
+                precio,
+                color_resina,
+                catalogo,
+                descripcion,
+                material,
+                imagen_principal,
+                imagen_2,
+                imagen_3
+            FROM productos
+            ORDER BY id_producto
+            """
         )
         filas_productos = cursor.fetchall()
 
@@ -77,15 +90,26 @@ def cargar_productos_mysql(cfg=config_db):
                 )
                 for pt in cursor_partes.fetchall()
             ]
-            productos_db.append(
-                Producto3D(
-                    id_producto=p["id_producto"],
-                    nombre=p["nombre"],
-                    precio=float(p["precio"]),
-                    color_resina=p["color_resina"],
-                    partes=partes_obj,
-                )
+
+            prod_obj = Producto3D(
+                id_producto=p["id_producto"],
+                nombre=p["nombre"],
+                precio=float(p["precio"]),
+                color_resina=p["color_resina"],
+                partes=partes_obj,
             )
+            prod_obj.catalogo = p.get("catalogo") or "General"
+            prod_obj.descripcion = p.get("descripcion") or ""
+            prod_obj.material = (
+                p.get("material")
+                or f"Resina ELEGOO 8K Water-Washable ABS-Like ({p['color_resina']})"
+            )
+            prod_obj.imagen_principal = p.get("imagen_principal") or ""
+            prod_obj.imagen_2 = p.get("imagen_2") or ""
+            prod_obj.imagen_3 = p.get("imagen_3") or ""
+
+            productos_db.append(prod_obj)
+
         cursor_partes.close()
         cursor.close()
     finally:
