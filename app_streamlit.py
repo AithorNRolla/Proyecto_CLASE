@@ -418,8 +418,8 @@ elif st.session_state.vista == "detalle":
 
         with col_foto:
             if imagenes_ficha:
-                cols_gal = st.columns(len(imagenes_ficha))
-                for idx, url_img in enumerate(imagenes_ficha):
+                cols_gal = st.columns(3)
+                for idx, url_img in enumerate(imagenes_ficha[:3]):
                     with cols_gal[idx]:
                         render_img_clase(
                             url_img,
@@ -436,8 +436,6 @@ elif st.session_state.vista == "detalle":
             if st.button("Añadir al carrito", key=f"add_det_{prod.id_producto}"):
                 agregar_al_carro(carro, copy.deepcopy(prod))
                 st.rerun()
-
-
 # ==============================================================================
 # 4. CESTA / CARRITO DE LA COMPRA
 # ==============================================================================
